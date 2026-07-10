@@ -1,0 +1,30 @@
+services:
+  # The main Discord bot service
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discord-pew-pew
+    restart: unless-stopped
+    # Load environment variables from the .env file in the same directory
+    env_file:
+      - .env
+    # Persist the local JSON database file on the host VPS filesystem
+    volumes:
+      - ./data:/usr/src/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Auxiliary service to deploy/register slash commands to Discord
+  # Run this manually via: docker compose run --rm deploy
+  deploy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discord-pew-pew-deploy
+    command: node deploy-commands.js
+    env_file:
+      - .env
