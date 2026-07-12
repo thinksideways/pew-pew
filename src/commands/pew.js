@@ -25,12 +25,6 @@ module.exports = {
       });
     }
 
-    if (target.bot) {
-      return interaction.reply({
-        content: '🤖 Bots are equipped with laser-reflective mirrors! You can only tag human players.',
-        ephemeral: true
-      });
-    }
 
     const gameState = database.getGame(guildId, channelId);
     const now = Date.now();

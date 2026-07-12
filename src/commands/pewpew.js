@@ -34,12 +34,6 @@ module.exports = {
       });
     }
 
-    if (target1.bot || target2.bot) {
-      return interaction.reply({
-        content: '🤖 Bots are equipped with auto-reflect shields and cannot participate in duels.',
-        ephemeral: true
-      });
-    }
 
     let gameState = database.getGame(guildId, channelId);
     const now = Date.now();
